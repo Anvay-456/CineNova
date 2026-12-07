@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0e">
+<title>CineNova — Your next watch starts here</title>
+<style>
+:root{
+  --bg:#090b0e;--panel:rgba(24,28,34,.68);--panel-strong:rgba(30,35,42,.82);
+  --line:rgba(255,255,255,.11);--text:#f4f6f8;--muted:#a6adb7;
+  --red:#e5092d;--red-soft:rgba(229,9,45,.15);--max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(ellipse at 82% 8%,rgba(80,91,105,.16),transparent 34%),
+ radial-gradient(ellipse at 12% 40%,rgba(255,255,255,.035),transparent 32%),var(--bg);
+ color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:800;letter-spacing:-.8px}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--red);display:grid;place-items:center;box-shadow:0 5px 22px rgba(229,9,45,.22)}
+.brand-mark svg{width:17px;height:17px;fill:white;margin-left:2px}
+nav{display:flex;gap:27px;color:#c1c7cf;font-size:14px}
+nav a:hover{color:white}
+.header-cta,.button{border:1px solid var(--line);border-radius:12px;padding:11px 17px;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.header-cta{background:rgba(255,255,255,.055)}
+.button-primary{background:var(--red);border-color:var(--red);color:white;box-shadow:0 8px 24px rgba(229,9,45,.18)}
+.button-secondary{background:rgba(255,255,255,.055)}
+.hero{padding:82px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:52px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#c7cdd5;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.035)}
+.dot{width:7px;height:7px;background:#55bd88;border-radius:50%}
+h1{font-size:clamp(43px,6vw,70px);line-height:1.02;letter-spacing:-3.4px;margin:22px 0 19px;font-weight:800}
+h1 span{color:#f0f2f5}
+.lead{font-size:17px;color:var(--muted);max-width:540px;margin:0 0 27px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.small-note{font-size:12px;color:#858e99;margin-top:15px}
+.preview{min-height:365px;border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:20px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 28px 80px rgba(0,0,0,.34);position:relative;overflow:hidden}
+.preview:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.045),transparent 70%);pointer-events:none}
+.preview-top{display:flex;justify-content:space-between;align-items:center;color:#c1c7cf;font-size:12px}
+.preview-screen{height:285px;margin-top:18px;border-radius:16px;overflow:hidden;position:relative;background:
+ linear-gradient(90deg,rgba(5,7,10,.95),rgba(5,7,10,.25) 72%),
+ linear-gradient(0deg,rgba(5,7,10,.85),transparent 60%),
+ url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85") center/cover}
+.screen-content{position:absolute;left:24px;bottom:22px;max-width:290px}
+.screen-kicker{font-size:11px;color:#e1e4e8;letter-spacing:.14em;text-transform:uppercase}
+.screen-title{font-size:32px;font-weight:800;letter-spacing:2px;margin:5px 0}
+.screen-desc{font-size:12px;color:#d1d5da}
+.play-pill{display:inline-flex;margin-top:13px;background:white;color:#101216;border-radius:7px;padding:8px 13px;font-size:12px;font-weight:750}
+.section{padding:28px 0 66px}
+.section-heading{font-size:25px;letter-spacing:-.7px;margin:0 0 8px}
+.section-sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{padding:22px;border:1px solid var(--line);border-radius:17px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.feature-icon{width:38px;height:38px;border-radius:11px;background:var(--red-soft);display:grid;place-items:center;color:#ff6b82;font-size:18px;margin-bottom:15px}
+.feature h3{margin:0 0 7px;font-size:16px}
+.feature p{margin:0;color:var(--muted);font-size:13px}
+.download-panel{border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:30px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.download-panel h2{margin:0 0 7px;font-size:25px;letter-spacing:-.7px}
+.download-panel p{margin:0;color:var(--muted);font-size:14px}
+.download-actions{display:flex;flex-direction:column;align-items:flex-end;gap:9px;min-width:190px}
+.download-status{font-size:12px;color:#929aa5;text-align:right}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#818a95;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding:58px 0 50px;gap:30px}.preview{min-height:320px}.preview-screen{height:245px}.feature-grid{grid-template-columns:1fr}.download-panel{align-items:flex-start;flex-direction:column}.download-actions{align-items:flex-start}.download-status{text-align:left}}
+@media(max-width:480px){.wrap{width:min(100% - 30px,var(--max))}header{height:66px}.brand{font-size:19px}.header-cta{padding:9px 12px}.hero{padding-top:48px}h1{letter-spacing:-2.2px}.preview{padding:13px}.preview-screen{height:220px}.screen-content{left:17px;bottom:16px}.screen-title{font-size:25px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#" aria-label="CineNova home">
+    <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M6 3.8c0-1.1 1.2-1.8 2.2-1.2l13 7.6a2.1 2.1 0 0 1 0 3.6l-13 7.6A1.5 1.5 0 0 1 6 20.1V3.8Z"/></svg></span>
+    <span>Cine<span style="color:#f0445e">Nova</span></span>
+  </a>
+  <nav><a href="#features">Features</a><a href="#download">Download</a></nav>
+  <a class="header-cta" href="#download">Get the app <span aria-hidden="true">↓</span></a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> CineNova for Android</div>
+      <h1>Your next watch<br><span>starts here.</span></h1>
+      <p class="lead">Discover movies and TV shows, explore details, and pick up where you left off — in one cinematic experience for Android mobile and TV.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#download">↓ &nbsp; Download APK</a>
+        <a class="button button-secondary" href="#features">Explore features</a>
+      </div>
+      <p class="small-note">Android app · Mobile and Android TV experience</p>
+    </div>
+    <div class="preview" aria-label="CineNova cinematic app preview">
+      <div class="preview-top"><strong> C I N E N O V A </strong><span>ANDROID EXPERIENCE</span></div>
+      <div class="preview-screen">
+        <div class="screen-content">
+          <div class="screen-kicker">Explore · Discover · Watch</div>
+          <div class="screen-title">CINENOVA</div>
+          <div class="screen-desc">Movies and series, organised around what you want to watch next.</div>
+          <span class="play-pill">▶ &nbsp; Explore titles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="features">
+    <h2 class="section-heading">Made for your screen</h2>
+    <p class="section-sub">The CineNova experience and features we've been building.</p>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">▤</div><h3>Movies & TV shows</h3><p>Browse movie and series collections, search titles, and open detailed title pages.</p></article>
+      <article class="feature"><div class="feature-icon">▣</div><h3>Title details</h3><p>Explore available information, artwork, descriptions, cast details, and related titles.</p></article>
+      <article class="feature"><div class="feature-icon">▶</div><h3>Playback experience</h3><p>Open the player and use playback controls designed for the CineNova experience.</p></article>
+      <article class="feature"><div class="feature-icon">▱</div><h3>Continue watching</h3><p>Return to titles you've already started, where supported by your app build.</p></article>
+      <article class="feature"><div class="feature-icon">⌖</div><h3>Android TV ready</h3><p>A TV-focused interface with remote-friendly navigation and visible focus states.</p></article>
+      <article class="feature"><div class="feature-icon">▦</div><h3>Mobile experience</h3><p>A responsive app experience for Android phones alongside the TV interface.</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="download">
+    <div class="download-panel">
+      <div>
+        <div class="eyebrow" style="margin-bottom:13px">CineNova APK</div>
+        <h2>Get CineNova on Android</h2>
+        <p>Download the Android package and install it on your compatible device.</p>
+      </div>
+      <div class="download-actions">
+        <a class="button button-primary" id="downloadButton" href="CineNova.apk" download>↓ &nbsp; Download APK</a>
+        <div class="download-status" id="downloadStatus">APK file: CineNova.apk</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> CineNova. All rights reserved.</span>
+  <span>Unofficial app download portal · Android</span>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const btn = document.getElementById('downloadButton');
+const status = document.getElementById('downloadStatus');
+btn.addEventListener('click', async (event) => {
+  try {
+    const response = await fetch('CineNova.apk', {method:'HEAD'});
+    if (!response.ok) throw new Error('APK not found');
+  } catch (_) {
+    event.preventDefault();
+    status.textContent = 'APK not uploaded yet. Add CineNova.apk beside this website file.';
+  }
+});
+</script>
+</body>
+</html>
